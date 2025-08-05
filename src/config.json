@@ -7,26 +7,26 @@
     "confidence_threshold": 0.8
   },
   "llama": {
-    "model_path": "/home/ubuntu/UE_Model_A_Offline/models/llama3/llama.cpp/build/bin/llama-cli",
-    "model_file": "/home/ubuntu/UE_Model_A_Offline/models/llama3/llama.cpp/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+    "model_path": "../models/llama3/llama.cpp/build/bin/llama-cli",
+    "model_file": "../models/llama3/llama.cpp/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
     "max_tokens": 50,
     "temperature": 0.2,
     "threads": 8
   },
   "whisper": {
-    "model_path": "/home/ubuntu/UE_Model_A_Offline/models/whisper/whisper.cpp/build/bin/whisper-cli",
-    "model_file": "/home/ubuntu/UE_Model_A_Offline/models/whisper/whisper.cpp/models/ggml-base.en.bin",
+    "model_path": "../models/whisper/whisper.cpp/build/bin/whisper-cli",
+    "model_file": "../models/whisper/whisper.cpp/models/ggml-base.en.bin",
     "sample_rate": 16000,
     "chunk_duration": 3.0,
     "language": "auto"
   },
   "translation": {
-    "models_path": "/home/ubuntu/UE_Model_A_Offline/models/translation/marian_models",
+    "models_path": "../models/translation/marian_models",
     "supported_pairs": ["en-es", "es-en", "en-fr", "fr-en", "en-ar", "ar-en", "en-de", "de-en"]
   },
   "emotion": {
-    "text_model_path": "/home/ubuntu/UE_Model_A_Offline/models/emotion_models/text-emotion-roberta",
-    "speech_model_path": "/home/ubuntu/UE_Model_A_Offline/models/emotion_models/speech-emotion-wav2vec2"
+    "text_model_path": "../models/emotion_models/text-emotion-roberta",
+    "speech_model_path": "../models/emotion_models/speech-emotion-wav2vec2"
   },
   "voice": {
     "engine": "espeak",

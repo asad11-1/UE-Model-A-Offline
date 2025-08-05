@@ -19,13 +19,13 @@ class EmotionAnalysisAgent:
         
         # Load text emotion model
         print("🎭 Loading text emotion model...")
-        self.text_tokenizer = AutoTokenizer.from_pretrained(config['text_model_path'])
-        self.text_model = AutoModelForSequenceClassification.from_pretrained(config['text_model_path'])
+        self.text_tokenizer = AutoTokenizer.from_pretrained(config['text_model_path'], local_files_only=True)
+        self.text_model = AutoModelForSequenceClassification.from_pretrained(config['text_model_path'], local_files_only=True)
         
         # Load speech emotion model
         print("🎤 Loading speech emotion model...")
-        self.speech_processor = Wav2Vec2Processor.from_pretrained(config['speech_model_path'])
-        self.speech_model = Wav2Vec2ForSequenceClassification.from_pretrained(config['speech_model_path'])
+        self.speech_processor = Wav2Vec2Processor.from_pretrained(config['speech_model_path'], local_files_only=True)
+        self.speech_model = Wav2Vec2ForSequenceClassification.from_pretrained(config['speech_model_path'], local_files_only=True)
         
         # Emotion mapping
         self.emotion_labels = ['anger', 'disgust', 'fear', 'joy', 'neutral', 'sadness', 'surprise']
