@@ -54,3 +54,11 @@ logs/
 
 # Cache
 .cache/
+
+# Large model directories
+models/llama3/
+models/whisper/
+deployment_package/models/llama3/
+deployment_package/models/whisper/
+ue_complete_deployment/models/llama3/
+ue_complete_deployment/models/whisper/
