@@ -1,0 +1,58 @@
+{
+  "system": {
+    "name": "Universal Emotional Translator - Model A Offline",
+    "version": "1.0.0",
+    "mode": "offline",
+    "target_latency_ms": 600,
+    "confidence_threshold": 0.8
+  },
+  "llama": {
+    "model_path": "/home/ubuntu/UE_Model_A_Offline/models/llama3/llama.cpp/build/bin/llama-cli",
+    "model_file": "/home/ubuntu/UE_Model_A_Offline/models/llama3/llama.cpp/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+    "max_tokens": 50,
+    "temperature": 0.2,
+    "threads": 8
+  },
+  "whisper": {
+    "model_path": "/home/ubuntu/UE_Model_A_Offline/models/whisper/whisper.cpp/build/bin/whisper-cli",
+    "model_file": "/home/ubuntu/UE_Model_A_Offline/models/whisper/whisper.cpp/models/ggml-base.en.bin",
+    "sample_rate": 16000,
+    "chunk_duration": 3.0,
+    "language": "auto"
+  },
+  "translation": {
+    "models_path": "/home/ubuntu/UE_Model_A_Offline/models/translation/marian_models",
+    "supported_pairs": ["en-es", "es-en", "en-fr", "fr-en", "en-ar", "ar-en", "en-de", "de-en"]
+  },
+  "emotion": {
+    "text_model_path": "/home/ubuntu/UE_Model_A_Offline/models/emotion_models/text-emotion-roberta",
+    "speech_model_path": "/home/ubuntu/UE_Model_A_Offline/models/emotion_models/speech-emotion-wav2vec2"
+  },
+  "voice": {
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "emotional_parameters": {
+      "joy": {"speed": 180, "pitch": 60},
+      "sadness": {"speed": 100, "pitch": 20},
+      "anger": {"speed": 200, "pitch": 80},
+      "fear": {"speed": 220, "pitch": 90},
+      "neutral": {"speed": 150, "pitch": 40}
+    }
+  },
+  "audio": {
+    "input_device": "default",
+    "output_device": "default",
+    "sample_rate": 16000,
+    "channels": 1,
+    "chunk_size": 1024
+  },
+  "user_profiles": {
+    "default_profile": {
+      "name": "Guest",
+      "source_language": "en",
+      "target_language": "es",
+      "voice_cloning": true,
+      "emotion_preservation": true
+    }
+  }
+}
