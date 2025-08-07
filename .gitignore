@@ -1,64 +1,21 @@
-# Python
+# Python virtual environment
+venv_ue_complete/
+
+# Downloaded AI models
+models/
+
+# Data files (audio, databases, temporary files)
+data/
+cl_test/
+*.db
+*.wav
+*.mp3
+
+# Python cache files
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+*.pyc
 
-# Virtual environments
-venv/
-venv_*/
-env/
-ENV/
-
-# IDE
-.vscode/
+# IDE and OS specific files
 .idea/
-*.swp
-*.swo
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Large files
-*.tar.gz
-*.zip
-*.rar
-
-# Model files (if large)
-*.bin
-*.safetensors
-*.onnx
-*.pt
-*.pth
-
-# Logs
-*.log
-logs/
-
-# Cache
-.cache/
-
-# Large model directories
-models/llama3/
-models/whisper/
-deployment_package/models/llama3/
-deployment_package/models/whisper/
-ue_complete_deployment/models/llama3/
-ue_complete_deployment/models/whisper/
+.vscode/
+*.DS_Store

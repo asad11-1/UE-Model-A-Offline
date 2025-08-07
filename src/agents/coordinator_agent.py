@@ -136,6 +136,6 @@ class UECoordinatorAgent:
 
 if __name__ == "__main__":
     # Test the coordinator
-    config_path = "/home/ubuntu/UE_Model_A_Offline/src/config.json"
+    config_path = "./config.json"
     coordinator = UECoordinatorAgent(config_path)
     print("🎯 UE Coordinator Agent ready!")

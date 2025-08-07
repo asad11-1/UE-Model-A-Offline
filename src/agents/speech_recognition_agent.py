@@ -15,8 +15,8 @@ class SpeechRecognitionAgent:
     """Real-time speech recognition using Whisper.cpp"""
     
     def __init__(self, config: dict):
-        self.whisper_path = Path("/home/ubuntu/UE_Model_A_Offline/models/whisper/whisper.cpp/build/bin/whisper-cli")
-        self.model_path = Path("/home/ubuntu/UE_Model_A_Offline/models/whisper/whisper.cpp/models/ggml-base.en.bin")
+        self.whisper_path = Path("../models/whisper/whisper.cpp/build/bin/whisper-cli")
+        self.model_path = Path("../models/whisper/whisper.cpp/models/ggml-base.en.bin")
         self.config = config
         
         # Audio settings

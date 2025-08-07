@@ -159,8 +159,8 @@ Analysis:"""
 if __name__ == "__main__":
     # Test the LLaMA reasoning agent
     config = {
-        'model_path': "/home/ubuntu/UE_Model_A_Offline/models/llama3/llama.cpp/build/bin/llama-cli",
-        'model_file': "/home/ubuntu/UE_Model_A_Offline/models/llama3/llama.cpp/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+        'model_path': "../models/llama3/llama.cpp/build/bin/llama-cli",
+        'model_file': "../models/llama3/llama.cpp/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
         'max_tokens': 100,
         'temperature': 0.3,
         'threads': 8

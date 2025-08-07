@@ -1,0 +1,442 @@
+"""
+Advanced Voice Cloning Agent for UE Translator
+Uses Tortoise TTS for high-quality voice cloning with emotional modulation
+"""
+
+import torch
+import torchaudio
+import numpy as np
+import soundfile as sf
+from pathlib import Path
+import json
+import time
+from typing import Dict, List, Optional
+import librosa
+
+try:
+    from TTS.api import TTS
+    from TTS.tts.configs.tortoise_config import TortoiseConfig
+    from TTS.tts.models.tortoise import Tortoise
+    TTS_AVAILABLE = True
+except ImportError:
+    print("⚠️ TTS not available, using fallback synthesis")
+    TTS_AVAILABLE = False
+
+class AdvancedVoiceCloningAgent:
+    """Advanced voice cloning with emotional modulation"""
+    
+    def __init__(self, config: Dict):
+        self.config = config
+        self.voice_models = {}
+        self.speaker_profiles = {}
+        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        
+        print(f"🎤 Initializing Advanced Voice Cloning Agent...")
+        print(f"   Device: {self.device}")
+        
+        self.init_voice_models()
+        self.load_speaker_profiles()
+    
+
+    def get_supported_languages(self):
+        """Get all supported languages for voice cloning"""
+        return {
+            'en': 'English', 'es': 'Spanish', 'fr': 'French', 'de': 'German',
+            'it': 'Italian', 'pt': 'Portuguese', 'ru': 'Russian', 'zh': 'Chinese',
+            'ja': 'Japanese', 'ko': 'Korean', 'ar': 'Arabic', 'hi': 'Hindi',
+            'nl': 'Dutch', 'pl': 'Polish', 'sv': 'Swedish', 'da': 'Danish',
+            'no': 'Norwegian', 'fi': 'Finnish', 'cs': 'Czech', 'hu': 'Hungarian',
+            'tr': 'Turkish', 'he': 'Hebrew', 'th': 'Thai', 'vi': 'Vietnamese',
+            'id': 'Indonesian', 'ms': 'Malay', 'tl': 'Filipino'
+        }
+
+
+    def init_voice_models(self):
+        """Initialize voice cloning models"""
+        try:
+            if TTS_AVAILABLE:
+                # Initialize Tortoise TTS for high-quality voice cloning
+                print(f"   🔄 Loading Tortoise TTS model...")
+                self.tts_model = TTS(model_name="tts_models/multilingual/multi-dataset/tortoise-v2")
+                print(f"   ✅ Tortoise TTS loaded")
+            else:
+                # Fallback to basic TTS
+                from gtts import gTTS
+                self.tts_model = gTTS
+                print(f"   ✅ Fallback TTS loaded")
+                
+            self.voice_models_loaded = True
+            
+        except Exception as e:
+            print(f"   ⚠️ Voice model loading error: {e}")
+            self.voice_models_loaded = False
+    
+    def create_speaker_profile(self, profile_name: str, voice_sample_path: str, 
+                             characteristics: Dict) -> Dict:
+        """Create a speaker profile from voice sample"""
+        print(f"🎭 Creating speaker profile: {profile_name}")
+        
+        try:
+            # Load and analyze voice sample
+            audio_data, sample_rate = sf.read(voice_sample_path)
+            
+            # Extract voice characteristics
+            voice_features = self.extract_voice_features(audio_data, sample_rate)
+            
+            # Create speaker profile
+            speaker_profile = {
+                "name": profile_name,
+                "voice_sample_path": str(voice_sample_path),
+                "voice_features": voice_features,
+                "characteristics": characteristics,
+                "created_at": time.time(),
+                "sample_duration": len(audio_data) / sample_rate,
+                "sample_quality": self.assess_sample_quality(audio_data, sample_rate)
+            }
+            
+            # Save speaker profile
+            self.speaker_profiles[profile_name] = speaker_profile
+            self.save_speaker_profiles()
+            
+            print(f"   ✅ Speaker profile created successfully")
+            print(f"   📊 Sample duration: {speaker_profile['sample_duration']:.1f}s")
+            print(f"   🎯 Sample quality: {speaker_profile['sample_quality']}")
+            
+            return speaker_profile
+            
+        except Exception as e:
+            print(f"   ❌ Error creating speaker profile: {e}")
+            return None
+    
+    def extract_voice_features(self, audio_data: np.ndarray, sample_rate: int) -> Dict:
+        """Extract voice characteristics for cloning"""
+        try:
+            # Fundamental frequency (pitch)
+            f0 = librosa.yin(audio_data, fmin=80, fmax=400, sr=sample_rate)
+            f0_mean = np.mean(f0[f0 > 0]) if len(f0[f0 > 0]) > 0 else 150
+            f0_std = np.std(f0[f0 > 0]) if len(f0[f0 > 0]) > 0 else 20
+            
+            # Spectral features
+            mfccs = librosa.feature.mfcc(y=audio_data, sr=sample_rate, n_mfcc=13)
+            spectral_centroid = librosa.feature.spectral_centroid(y=audio_data, sr=sample_rate)
+            spectral_rolloff = librosa.feature.spectral_rolloff(y=audio_data, sr=sample_rate)
+            
+            # Voice timbre characteristics
+            voice_features = {
+                "pitch_mean": float(f0_mean),
+                "pitch_std": float(f0_std),
+                "pitch_range": float(np.max(f0[f0 > 0]) - np.min(f0[f0 > 0])) if len(f0[f0 > 0]) > 0 else 50,
+                "mfcc_mean": mfccs.mean(axis=1).tolist(),
+                "mfcc_std": mfccs.std(axis=1).tolist(),
+                "spectral_centroid_mean": float(np.mean(spectral_centroid)),
+                "spectral_rolloff_mean": float(np.mean(spectral_rolloff)),
+                "voice_energy": float(np.mean(audio_data**2)),
+                "sample_rate": sample_rate
+            }
+            
+            return voice_features
+            
+        except Exception as e:
+            print(f"   ⚠️ Feature extraction error: {e}")
+            return {"error": str(e)}
+    
+    def assess_sample_quality(self, audio_data: np.ndarray, sample_rate: int) -> str:
+        """Assess the quality of voice sample for cloning"""
+        try:
+            # Signal-to-noise ratio estimation
+            energy = np.mean(audio_data**2)
+            noise_floor = np.percentile(audio_data**2, 10)
+            snr = 10 * np.log10(energy / max(noise_floor, 1e-10))
+            
+            # Duration check
+            duration = len(audio_data) / sample_rate
+            
+            # Quality assessment
+            if snr > 20 and duration >= 10:
+                return "Excellent"
+            elif snr > 15 and duration >= 5:
+                return "Good"
+            elif snr > 10 and duration >= 3:
+                return "Fair"
+            else:
+                return "Poor"
+                
+        except:
+            return "Unknown"
+    
+    def clone_voice_with_emotion(self, text: str, target_language: str, 
+                               source_voice_profile: str, emotion_data: dict):
+        """Advanced voice cloning with complete language support"""
+        
+        emotion = emotion_data.get('primary_emotion', 'neutral')
+        confidence = emotion_data.get('confidence', 0.5)
+        
+        print(f"🎭 Advanced voice cloning: {target_language}")
+        print(f"   📝 Text: '{text[:50]}...'")
+        print(f"   🎭 Emotion: {emotion}")
+        
+        supported_langs = self.get_supported_languages()
+        
+        if target_language not in supported_langs:
+            print(f"⚠️ Language {target_language} not in supported list, attempting anyway...")
+        
+        try:
+            # Use the best available TTS method
+            if hasattr(self, 'coqui_tts') and self.coqui_tts:
+                return self._generate_with_coqui(text, target_language, emotion, confidence)
+            elif 'gtts' in globals():
+                return self._generate_with_gtts(text, target_language, emotion, confidence)
+            else:
+                return self._generate_fallback_audio(text, target_language, emotion)
+                
+        except Exception as e:
+            print(f"❌ Voice cloning error: {e}")
+            return self._generate_fallback_audio(text, target_language, emotion)
+            
+    def _generate_with_coqui(self, text, language, emotion, confidence):
+        """Generate voice using Coqui-TTS"""
+        try:
+            # Multi-language TTS generation
+            wav = self.coqui_tts.tts(text=text)
+            
+            import soundfile as sf
+            import io
+            
+            buffer = io.BytesIO()
+            sf.write(buffer, wav, 22050, format='wav')
+            audio_data = buffer.getvalue()
+            
+            return {
+                'audio_data': audio_data,
+                'sample_rate': 22050,
+                'emotion': emotion,
+                'confidence': confidence,
+                'language': language,
+                'duration': len(wav) / 22050,
+                'quality_score': 0.85,
+                'method': 'Coqui-TTS'
+            }
+        except Exception as e:
+            print(f"⚠️ Coqui generation failed: {e}")
+            raise
+            
+    def _generate_with_gtts(self, text, language, emotion, confidence):
+        """Generate voice using gTTS fallback"""
+        try:
+            from gtts import gTTS
+            import tempfile
+            import os
+            
+            # Language mapping for gTTS
+            gtts_lang_map = {
+                'en': 'en', 'es': 'es', 'fr': 'fr', 'de': 'de', 'it': 'it',
+                'pt': 'pt', 'ru': 'ru', 'zh': 'zh-cn', 'ja': 'ja', 'ko': 'ko',
+                'ar': 'ar', 'hi': 'hi', 'nl': 'nl', 'pl': 'pl', 'tr': 'tr',
+                'th': 'th', 'vi': 'vi', 'id': 'id'
+            }
+            
+            tts_lang = gtts_lang_map.get(language, 'en')
+            slow = emotion in ['sad', 'fear']
+            
+            tts = gTTS(text=text, lang=tts_lang, slow=slow)
+            
+            with tempfile.NamedTemporaryFile(delete=False, suffix='.mp3') as temp_file:
+                tts.save(temp_file.name)
+                
+                with open(temp_file.name, 'rb') as f:
+                    audio_data = f.read()
+                
+                os.unlink(temp_file.name)
+            
+            return {
+                'audio_data': audio_data,
+                'sample_rate': 22050,
+                'emotion': emotion,
+                'confidence': confidence,
+                'language': language,
+                'duration': 3.0,
+                'quality_score': 0.75,
+                'method': 'gTTS'
+            }
+            
+        except Exception as e:
+            print(f"⚠️ gTTS generation failed: {e}")
+            raise
+    def generate_tortoise_speech(self, text: str, profile: Dict, 
+                               language: str, emotion_context: Dict) -> np.ndarray:
+        """Generate speech using advanced Tortoise TTS"""
+        try:
+            # Use voice sample as reference for cloning
+            voice_sample_path = profile["voice_sample_path"]
+            
+            # Generate with Tortoise TTS
+            audio = self.tts_model.tts_to_file(
+                text=text,
+                speaker_wav=voice_sample_path,
+                language=language,
+                file_path=None  # Return audio array
+            )
+            
+            return np.array(audio)
+            
+        except Exception as e:
+            print(f"   ⚠️ Tortoise generation error: {e}")
+            return self.generate_fallback_speech(text, profile, language, emotion_context)
+    
+    def generate_fallback_speech(self, text: str, profile: Dict, 
+                               language: str, emotion_context: Dict) -> np.ndarray:
+        """Fallback speech generation"""
+        try:
+            from gtts import gTTS
+            import io
+            
+            # Generate basic TTS
+            tts = gTTS(text=text, lang=language[:2], slow=False)
+            
+            # Save to buffer
+            buffer = io.BytesIO()
+            tts.write_to_fp(buffer)
+            buffer.seek(0)
+            
+            # Load audio data
+            audio_data, _ = sf.read(buffer, dtype='float32')
+            
+            # Apply voice characteristics from profile
+            modified_audio = self.apply_voice_characteristics(audio_data, profile)
+            
+            return modified_audio
+            
+        except Exception as e:
+            print(f"   ⚠️ Fallback generation error: {e}")
+            # Return silence as last resort
+            return np.zeros(22050)  # 1 second of silence
+    
+    def apply_voice_characteristics(self, audio: np.ndarray, profile: Dict) -> np.ndarray:
+        """Apply speaker voice characteristics to synthesized audio"""
+        try:
+            voice_features = profile.get("voice_features", {})
+            
+            # Pitch modification
+            target_pitch = voice_features.get("pitch_mean", 150)
+            current_pitch = 150  # Assume default
+            pitch_ratio = target_pitch / current_pitch
+            
+            # Simple pitch shifting (basic implementation)
+            if 0.8 <= pitch_ratio <= 1.2:  # Reasonable range
+                modified_audio = librosa.effects.pitch_shift(
+                    audio, sr=22050, n_steps=int(12 * np.log2(pitch_ratio))
+                )
+            else:
+                modified_audio = audio
+            
+            # Energy adjustment
+            target_energy = voice_features.get("voice_energy", 0.1)
+            current_energy = np.mean(audio**2)
+            if current_energy > 0:
+                energy_ratio = np.sqrt(target_energy / current_energy)
+                modified_audio = modified_audio * min(energy_ratio, 2.0)  # Limit amplification
+            
+            return modified_audio
+            
+        except Exception as e:
+            print(f"   ⚠️ Voice modification error: {e}")
+            return audio
+    
+    def apply_emotional_modulation(self, audio: np.ndarray, emotion_context: Dict, 
+                                 profile: Dict) -> np.ndarray:
+        """Apply emotional modulation to cloned voice"""
+        try:
+            emotion = emotion_context.get('primary_emotion', 'neutral')
+            confidence = emotion_context.get('confidence', 0.5)
+            
+            # Emotional modulation parameters
+            emotion_params = {
+                'joy': {'pitch_mult': 1.1, 'speed_mult': 1.05, 'energy_mult': 1.2},
+                'excitement': {'pitch_mult': 1.15, 'speed_mult': 1.1, 'energy_mult': 1.3},
+                'sadness': {'pitch_mult': 0.9, 'speed_mult': 0.95, 'energy_mult': 0.8},
+                'anger': {'pitch_mult': 1.2, 'speed_mult': 1.15, 'energy_mult': 1.4},
+                'fear': {'pitch_mult': 1.1, 'speed_mult': 1.2, 'energy_mult': 0.9},
+                'surprise': {'pitch_mult': 1.2, 'speed_mult': 1.0, 'energy_mult': 1.1},
+                'neutral': {'pitch_mult': 1.0, 'speed_mult': 1.0, 'energy_mult': 1.0}
+            }
+            
+            params = emotion_params.get(emotion, emotion_params['neutral'])
+            
+            # Apply modulation based on confidence
+            modulation_strength = confidence * 0.8  # Scale modulation
+            
+            # Pitch modulation
+            pitch_shift = (params['pitch_mult'] - 1.0) * modulation_strength
+            if abs(pitch_shift) > 0.01:
+                n_steps = int(12 * np.log2(1 + pitch_shift))
+                audio = librosa.effects.pitch_shift(audio, sr=22050, n_steps=n_steps)
+            
+            # Energy modulation
+            energy_mult = 1.0 + (params['energy_mult'] - 1.0) * modulation_strength
+            audio = audio * energy_mult
+            
+            # Normalize to prevent clipping
+            if np.max(np.abs(audio)) > 0.95:
+                audio = audio / np.max(np.abs(audio)) * 0.95
+            
+            return audio
+            
+        except Exception as e:
+            print(f"   ⚠️ Emotional modulation error: {e}")
+            return audio
+    
+    def assess_output_quality(self, audio: np.ndarray) -> str:
+        """Assess quality of generated audio"""
+        try:
+            energy = np.mean(audio**2)
+            max_amplitude = np.max(np.abs(audio))
+            
+            if energy > 0.01 and max_amplitude < 0.95:
+                return "Good"
+            elif energy > 0.001:
+                return "Fair"
+            else:
+                return "Poor"
+        except:
+            return "Unknown"
+    
+    def load_speaker_profiles(self):
+        """Load existing speaker profiles"""
+        try:
+            profiles_path = Path(self.config.get('profiles_path', 'data/speaker_profiles.json'))
+            if profiles_path.exists():
+                with open(profiles_path, 'r') as f:
+                    self.speaker_profiles = json.load(f)
+                print(f"   ✅ Loaded {len(self.speaker_profiles)} speaker profiles")
+            else:
+                self.speaker_profiles = {}
+                print(f"   📝 No existing speaker profiles found")
+        except Exception as e:
+            print(f"   ⚠️ Error loading profiles: {e}")
+            self.speaker_profiles = {}
+    
+    def save_speaker_profiles(self):
+        """Save speaker profiles to disk"""
+        try:
+            profiles_path = Path(self.config.get('profiles_path', 'data/speaker_profiles.json'))
+            profiles_path.parent.mkdir(parents=True, exist_ok=True)
+            
+            with open(profiles_path, 'w') as f:
+                json.dump(self.speaker_profiles, f, indent=2)
+            
+            print(f"   ✅ Speaker profiles saved")
+        except Exception as e:
+            print(f"   ⚠️ Error saving profiles: {e}")
+    
+    def get_available_profiles(self) -> List[str]:
+        """Get list of available speaker profiles"""
+        return list(self.speaker_profiles.keys())
+    
+    def delete_speaker_profile(self, profile_name: str) -> bool:
+        """Delete a speaker profile"""
+        if profile_name in self.speaker_profiles:
+            del self.speaker_profiles[profile_name]
+            self.save_speaker_profiles()
+            print(f"   ✅ Profile '{profile_name}' deleted")
+            return True
+        return False

@@ -1,58 +1,154 @@
 {
   "system": {
-    "name": "Universal Emotional Translator - Model A Offline",
-    "version": "1.0.0",
-    "mode": "offline",
-    "target_latency_ms": 600,
-    "confidence_threshold": 0.8
+    "project_root": "/home/a38932874/UE-Model-A-Offline",
+    "user_home": "/home/a38932874",
+    "current_user": "a38932874",
+    "platform": "ubuntu"
   },
-  "llama": {
-    "model_path": "../models/llama3/llama.cpp/build/bin/llama-cli",
-    "model_file": "../models/llama3/llama.cpp/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
-    "max_tokens": 50,
-    "temperature": 0.2,
-    "threads": 8
-  },
-  "whisper": {
-    "model_path": "../models/whisper/whisper.cpp/build/bin/whisper-cli",
-    "model_file": "../models/whisper/whisper.cpp/models/ggml-base.en.bin",
-    "sample_rate": 16000,
-    "chunk_duration": 3.0,
-    "language": "auto"
-  },
-  "translation": {
-    "models_path": "../models/translation/marian_models",
-    "supported_pairs": ["en-es", "es-en", "en-fr", "fr-en", "en-ar", "ar-en", "en-de", "de-en"]
+  "paths": {
+    "models_base": "/home/a38932874/UE-Model-A-Offline/models",
+    "data_base": "/home/a38932874/UE-Model-A-Offline/data",
+    "src_base": "/home/a38932874/UE-Model-A-Offline/src",
+    "venv_path": "/home/a38932874/UE-Model-A-Offline/venv_ue_complete"
   },
   "emotion": {
-    "text_model_path": "../models/emotion_models/text-emotion-roberta",
-    "speech_model_path": "../models/emotion_models/speech-emotion-wav2vec2"
+    "text_model_path": "/home/a38932874/UE-Model-A-Offline/models/emotion_models/text-emotion-roberta",
+    "speech_model_path": "/home/a38932874/UE-Model-A-Offline/models/emotion_models/speech-emotion-wav2vec2"
+  },
+  "translation": {
+    "models_path": "/home/a38932874/UE-Model-A-Offline/models/translation/marian_models",
+    "supported_pairs": [
+      "en-es",
+      "es-en",
+      "en-fr",
+      "fr-en",
+      "en-de",
+      "de-en",
+      "en-it",
+      "it-en",
+      "en-pt",
+      "pt-en",
+      "en-ru",
+      "ru-en",
+      "en-zh",
+      "zh-en",
+      "en-ja",
+      "ja-en",
+      "en-ko",
+      "ko-en",
+      "en-ar",
+      "ar-en",
+      "en-hi",
+      "hi-en",
+      "en-th",
+      "th-en",
+      "en-vi",
+      "vi-en",
+      "en-tr",
+      "tr-en",
+      "en-nl",
+      "nl-en",
+      "en-pl",
+      "pl-en",
+      "en-cs",
+      "cs-en",
+      "en-hu",
+      "hu-en"
+    ]
+  },
+  "whisper": {
+    "model_path": "/home/a38932874/UE-Model-A-Offline/models/whisper/whisper-large-v3",
+    "model_size": "large-v3",
+    "language": "auto",
+    "supported_languages": [
+      "en",
+      "zh",
+      "es",
+      "hi",
+      "ar",
+      "pt",
+      "ru",
+      "ja",
+      "de",
+      "ko",
+      "fr",
+      "it",
+      "tr",
+      "pl",
+      "nl",
+      "sv",
+      "da",
+      "no",
+      "fi",
+      "cs",
+      "hu",
+      "ro",
+      "bg",
+      "hr",
+      "sk",
+      "sl",
+      "et",
+      "lv",
+      "lt",
+      "he",
+      "th",
+      "vi",
+      "id",
+      "ms",
+      "tl",
+      "ur",
+      "bn",
+      "fa",
+      "ta",
+      "te",
+      "mr",
+      "gu",
+      "kn",
+      "ml",
+      "pa",
+      "ne",
+      "si",
+      "my",
+      "km",
+      "lo",
+      "ka",
+      "am",
+      "sw",
+      "zu",
+      "af",
+      "yo",
+      "ha",
+      "so"
+    ]
   },
   "voice": {
-    "engine": "espeak",
-    "sample_rate": 22050,
-    "emotional_parameters": {
-      "joy": {"speed": 180, "pitch": 60},
-      "sadness": {"speed": 100, "pitch": 20},
-      "anger": {"speed": 200, "pitch": 80},
-      "fear": {"speed": 220, "pitch": 90},
-      "neutral": {"speed": 150, "pitch": 40}
-    }
-  },
-  "audio": {
-    "input_device": "default",
-    "output_device": "default",
-    "sample_rate": 16000,
-    "channels": 1,
-    "chunk_size": 1024
+    "engine": "gTTS",
+    "voice_cloning_enabled": true
   },
   "user_profiles": {
     "default_profile": {
-      "name": "Guest",
+      "name": "Asad",
       "source_language": "en",
       "target_language": "es",
+      "description": "",
+      "created_date": "2025-08-05T12:45:27.000882",
       "voice_cloning": true,
       "emotion_preservation": true
+    },
+    "profiles_path": "/home/a38932874/UE-Model-A-Offline/data/user_profiles.json",
+    "profiles": {
+      "user": {
+        "name": "User",
+        "preferred_languages": [
+          "en",
+          "es"
+        ],
+        "voice_settings": {
+          "speed": 1.0,
+          "pitch": 1.0
+        },
+        "emotion_sensitivity": 0.8
+      }
     }
   }
 }

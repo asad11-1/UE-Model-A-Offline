@@ -11,7 +11,7 @@
   "attention_dropout": 0.1,
   "bos_token_id": 1,
   "classifier_proj_size": 256,
-  "codevector_dim": 768,
+  "codevector_dim": 256,
   "contrastive_logits_temperature": 0.1,
   "conv_bias": true,
   "conv_dim": [
@@ -52,23 +52,30 @@
   "feat_proj_dropout": 0.1,
   "feat_quantizer_dropout": 0.0,
   "final_dropout": 0.1,
-  "finetuning_task": "wav2vec2_reg",
   "gradient_checkpointing": false,
   "hidden_act": "gelu",
   "hidden_dropout": 0.1,
   "hidden_dropout_prob": 0.1,
   "hidden_size": 1024,
   "id2label": {
-    "0": "arousal",
-    "1": "dominance",
-    "2": "valence"
+    "0": "LABEL_0",
+    "1": "LABEL_1",
+    "2": "LABEL_2",
+    "3": "LABEL_3",
+    "4": "LABEL_4",
+    "5": "LABEL_5",
+    "6": "LABEL_6"
   },
   "initializer_range": 0.02,
   "intermediate_size": 4096,
   "label2id": {
-    "arousal": 0,
-    "dominance": 1,
-    "valence": 2
+    "LABEL_0": 0,
+    "LABEL_1": 1,
+    "LABEL_2": 2,
+    "LABEL_3": 3,
+    "LABEL_4": 4,
+    "LABEL_5": 5,
+    "LABEL_6": 6
   },
   "layer_norm_eps": 1e-05,
   "layerdrop": 0.1,
@@ -86,13 +93,11 @@
   "num_conv_pos_embedding_groups": 16,
   "num_conv_pos_embeddings": 128,
   "num_feat_extract_layers": 7,
-  "num_hidden_layers": 12,
+  "num_hidden_layers": 24,
   "num_negatives": 100,
   "output_hidden_size": 1024,
   "pad_token_id": 0,
-  "pooling_mode": "mean",
-  "problem_type": "regression",
-  "proj_codevector_dim": 768,
+  "proj_codevector_dim": 256,
   "tdnn_dilation": [
     1,
     2,
@@ -117,6 +122,6 @@
   "torch_dtype": "float32",
   "transformers_version": "4.54.1",
   "use_weighted_layer_sum": false,
-  "vocab_size": null,
+  "vocab_size": 32,
   "xvector_output_dim": 512
 }

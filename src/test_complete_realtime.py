@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import sys
 import time
-sys.path.append('/home/ubuntu/UE_Model_A_Offline/src')
+sys.path.append('.')
 
 from ue_main_controller import UEMainController
 import numpy as np
@@ -19,7 +19,7 @@ print("🚀 Testing Complete Real-Time UE System")
 print("=" * 50)
 
 # Initialize the COMPLETE system (same as production)
-controller = UEMainController("/home/ubuntu/UE_Model_A_Offline/src/config.json")
+controller = UEMainController("./config.json")
 
 # Test with simulated audio input
 print("🎤 Processing simulated speech...")

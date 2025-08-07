@@ -19,8 +19,8 @@ class DynamicUEKioskApp:
     """Dynamic kiosk application with user-managed profiles"""
     
     def __init__(self):
-        self.config_path = "/home/ubuntu/UE_Model_A_Offline/src/config.json"
-        self.profiles_path = "/home/ubuntu/UE_Model_A_Offline/data/user_profiles.json"
+        self.config_path = "../config.json"
+        self.profiles_path = "/home/a38932874/UE_Model_A_Offline/data/user_profiles.json"
         self.ue_controller = None
         self.is_translating = False
         self.current_profile = None

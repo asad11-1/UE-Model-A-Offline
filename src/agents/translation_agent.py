@@ -186,7 +186,7 @@ class TranslationAgent:
 if __name__ == "__main__":
     # Test the translation agent
     config = {
-        'models_path': "/home/ubuntu/UE_Model_A_Offline/models/translation/marian_models",
+        'models_path': "../models/translation/marian_models",
         'supported_pairs': ["en-es", "es-en", "en-fr", "fr-en"]
     }
     

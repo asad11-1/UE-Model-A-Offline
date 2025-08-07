@@ -172,8 +172,8 @@ class EmotionAnalysisAgent:
 if __name__ == "__main__":
     # Test the emotion analysis agent
     config = {
-        'text_model_path': "/home/ubuntu/UE_Model_A_Offline/models/emotion_models/text-emotion-roberta",
-        'speech_model_path': "/home/ubuntu/UE_Model_A_Offline/models/emotion_models/speech-emotion-wav2vec2"
+        'text_model_path': "../models/emotion_models/text-emotion-roberta",
+        'speech_model_path': "../models/emotion_models/speech-emotion-wav2vec2"
     }
     
     agent = EmotionAnalysisAgent(config)

@@ -39,7 +39,7 @@ def test_initialization():
     """Test system initialization"""
     print("\n🎯 Testing system initialization...")
     try:
-        config_path = "/home/ubuntu/UE_Model_A_Offline/src/config.json"
+        config_path = "./config.json"
 
         # Test config loading
         with open(config_path, 'r') as f:

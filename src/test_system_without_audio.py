@@ -17,7 +17,7 @@ def test_system_without_audio():
     print("=" * 60)
     
     # Load configuration
-    config_path = "/home/ubuntu/UE_Model_A_Offline/src/config.json"
+    config_path = "./config.json"
     with open(config_path, 'r') as f:
         config = json.load(f)
     

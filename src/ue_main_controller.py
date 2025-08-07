@@ -275,7 +275,7 @@ class UEMainController:
 
 def main():
     """Main entry point"""
-    config_path = "/home/ubuntu/UE_Model_A_Offline/src/config.json"
+    config_path = "./config.json"
     
     try:
         # Initialize system

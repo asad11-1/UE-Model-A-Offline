@@ -13,7 +13,7 @@ def test_complete_system():
     print("🧪 Testing Complete Real-Time UE System")
     print("=" * 60)
     
-    config_path = "/home/ubuntu/UE_Model_A_Offline/src/config.json"
+    config_path = "./config.json"
     
     try:
         # Initialize system
